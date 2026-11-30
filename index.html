@@ -516,6 +516,39 @@
   </section>
 
   <!-- ==========================================
+       VITRINE PRINCIPAL DE PRODUTOS
+       ========================================== -->
+  <div id="novidades"></div>
+<section id="vitrine-produtos" style="margin-top:clamp(24px, 3vw, 48px)" class="mx-auto max-w-[1440px] px-6 lg:px-12 scroll-mt-24">
+    
+    <!-- Cabeçalho da Vitrine & Filtros Rápidos -->
+    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-costura pb-6">
+      <div>
+        <span class="etiqueta etiqueta-oliva">Catálogo Maelle</span>
+        <h2 class="mt-3 font-display text-3xl lg:text-5xl">Peças Selecionadas</h2>
+        <p id="catalog-count" class="text-xs text-grafite mt-2 tracking-wide uppercase">23 peças disponíveis</p>
+      </div>
+
+      <!-- Pílulas de Filtros Rápidos -->
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button onclick="Store.filterCategory('all')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Todos</button>
+        <button onclick="Store.filterCategory('vestidos')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Vestidos</button>
+        <button onclick="Store.filterCategory('casacos')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Casacos</button>
+        <button onclick="Store.filterCategory('tops')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Tops</button>
+        <button onclick="Store.filterCategory('conjuntos')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Conjuntos</button>
+        <button onclick="Store.filterCategory('calcas')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Calças</button>
+        <button onclick="Store.filterCategory('saias')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Saias</button>
+        <button onclick="Store.filterCategory('novidades')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Novidades</button>
+      </div>
+    </div>
+
+    <!-- Grid Responsivo de Produtos -->
+    <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
+      <!-- Injetado dinamicamente via store.js -->
+    </div>
+  </section>
+
+  <!-- ==========================================
        CATEGORIAS VISUAIS EM DESTAQUE (MOSAICO)
        ========================================== -->
   <section class="mt-16 lg:mt-24 mx-auto max-w-[1440px] px-6 lg:px-12">
@@ -585,39 +618,6 @@
       <a href="inverno.html" class="text-xs uppercase tracking-wider whitespace-nowrap border-b border-tinta pb-1">Ver coleção completa</a>
     </div>
     <div id="favoritos-inverno-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8"></div>
-  </section>
-
-  <!-- ==========================================
-       VITRINE PRINCIPAL DE PRODUTOS
-       ========================================== -->
-  <div id="novidades"></div>
-<section id="vitrine-produtos" class="mt-20 lg:mt-28 mx-auto max-w-[1440px] px-6 lg:px-12 scroll-mt-24">
-    
-    <!-- Cabeçalho da Vitrine & Filtros Rápidos -->
-    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-costura pb-6">
-      <div>
-        <span class="etiqueta etiqueta-oliva">Catálogo Maelle</span>
-        <h2 class="mt-3 font-display text-3xl lg:text-5xl">Peças Selecionadas</h2>
-        <p id="catalog-count" class="text-xs text-grafite mt-2 tracking-wide uppercase">23 peças disponíveis</p>
-      </div>
-
-      <!-- Pílulas de Filtros Rápidos -->
-      <div class="flex flex-wrap gap-2 text-xs">
-        <button onclick="Store.filterCategory('all')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Todos</button>
-        <button onclick="Store.filterCategory('vestidos')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Vestidos</button>
-        <button onclick="Store.filterCategory('casacos')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Casacos</button>
-        <button onclick="Store.filterCategory('tops')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Tops</button>
-        <button onclick="Store.filterCategory('conjuntos')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Conjuntos</button>
-        <button onclick="Store.filterCategory('calcas')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Calças</button>
-        <button onclick="Store.filterCategory('saias')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Saias</button>
-        <button onclick="Store.filterCategory('novidades')" class="px-3.5 py-1.5 border border-costura bg-white text-tinta hover:border-tinta transition-all">Novidades</button>
-      </div>
-    </div>
-
-    <!-- Grid Responsivo de Produtos -->
-    <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
-      <!-- Injetado dinamicamente via store.js -->
-    </div>
   </section>
 
   <!-- ==========================================
