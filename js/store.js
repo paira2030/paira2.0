@@ -354,6 +354,7 @@ const Store = {
 
   // Adicionar ao Carrinho
   addToCart(product, size, color, qty = 1) {
+    window.MaelleEvents?.emit("AddToCart",{id:product.id,value:product.price*qty,currency:"EUR"});
     const existingIndex = this.cart.findIndex(item => 
       item.id === product.id && item.size === size && item.color === color
     );
@@ -497,6 +498,7 @@ const Store = {
     const product = this.products.find(p => p.id === productId);
     if (!product) return;
 
+    window.MaelleEvents?.emit("ViewContent",{id:product.id,value:product.price,currency:"EUR"});
     this.activeProductModal = product;
     const modalEl = document.getElementById('pdp-modal');
     if (!modalEl) return;
