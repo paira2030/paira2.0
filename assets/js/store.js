@@ -21,8 +21,7 @@ const Store = {
 
   // Inicialização
   async init() {
-    await this.loadProducts();
-    await window.MaelleBlackFriday?.load();
+    await Promise.all([this.loadProducts(), window.MaelleBlackFriday?.load()]);
     this.products.forEach(p=>{p.basePrice=p.price;if(window.MaelleBlackFriday?.eligible(p)){p.price=window.MaelleBlackFriday.price(p);p.bfActive=true;}});
     this.cart=this.cart.map(i=>{const p=this.products.find(p=>p.id===i.id);return p?{...i,price:p.price}:i;});this.saveCart();
     this.renderCatalog();
@@ -59,13 +58,13 @@ const Store = {
 
   // Portes por produto: máximo único entre artigos pagos; antigos mantêm regra de 49,90 €.
   calculateShipping(cart = this.cart) {
-    const subtotal = cart.reduce((s, item) => s + Number(item.price) * Number(item.qty), 0);
+    const subtotal = cart.reduce((s, item) => s + Math.round(Number(item.price)*100) * Number(item.qty), 0)/100;
     const amounts = cart.map(item => {
       const product = this.products.find(p => p.id === item.id);
       const mode = product?.shippingMode ?? item.shippingMode ?? 'legacy';
       const price = Number(product?.shippingPrice ?? item.shippingPrice ?? 4.50);
       if (mode === 'free') return 0;
-      if (mode === 'paid') return Number.isFinite(price) && price >= 0 ? price : 4.50;
+      if (mode === 'paid') return Number.isFinite(price) && price > 0 ? price : 4.50;
       return subtotal >= this.freeShippingThreshold ? 0 : 4.50;
     });
     return Math.max(0, ...amounts);
@@ -329,7 +328,7 @@ const Store = {
             <img 
               src="${p.localImage}" 
               alt="${p.title}" 
-              loading="lazy"
+              loading="lazy" decoding="async"
               class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-105"
             />
             
@@ -395,6 +394,7 @@ const Store = {
 
   // Adicionar ao Carrinho
   addToCart(product, size, color, qty = 1) {
+    window.MaelleEvents?.emit("AddToCart",{id:product.id,value:product.price*qty,currency:"EUR"});
     const existingIndex = this.cart.findIndex(item => 
       item.id === product.id && item.size === size && item.color === color
     );
@@ -538,6 +538,7 @@ const Store = {
     const product = this.products.find(p => p.id === productId);
     if (!product) return;
 
+    window.MaelleEvents?.emit("ViewContent",{id:product.id,value:product.price,currency:"EUR"});
     this.activeProductModal = product;
     const modalEl = document.getElementById('pdp-modal');
     if (!modalEl) return;
