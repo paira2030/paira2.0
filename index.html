@@ -8,33 +8,11 @@
   <link rel="icon" href="assets/images/branding/favicon.svg" type="image/svg+xml" />
 
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            tinta: '#141414',
-            linho: '#FAFAF9',
-            papel: '#F4F4F2',
-            costura: '#E6E6E3',
-            grafite: '#6E6E6B',
-            oliva: '#4A5A3A',
-            ouro: '#C9A050'
-          },
-          fontFamily: {
-            display: ['Cormorant Garamond', 'Georgia', 'serif'],
-            body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="assets/css/tailwind-store.css?v=perf1">
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css?v=20261115-guia-modal" />
-<link rel="stylesheet" href="assets/css/black-friday.css"><script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
-</head>
+<link rel="stylesheet" href="assets/css/black-friday.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="image" href="assets/images/hero/maelle-inverno-modelo.webp" fetchpriority="high"><script src="assets/js/supabase-config.js"></script><script src="assets/js/black-friday.js?v=perf1"></script><script>window.MaelleBlackFriday.load();</script><script src="assets/js/performance-events.js" defer></script></head>
 <body class="bg-linho text-tinta antialiased">
 
   <!-- ==========================================
@@ -174,7 +152,7 @@
 
         <div onclick="Store.filterCategory('verao')" class="group block w-56 cursor-pointer">
           <div class="relative aspect-[4/5] overflow-hidden bg-linho shadow-sm">
-            <img alt="A edicao da estacao" src="assets/images/hero/hero-colecao-mobile.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+            <img loading="lazy" decoding="async" alt="A edicao da estacao" src="assets/images/hero/hero-colecao-mobile.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
           </div>
           <p class="mt-3 font-display italic text-base text-tinta">A edi&ccedil;&atilde;o da esta&ccedil;&atilde;o</p>
         </div>
@@ -220,7 +198,7 @@
 
         <div onclick="Store.filterCategory('novidades')" class="group block w-56 cursor-pointer">
           <div class="relative aspect-[4/5] overflow-hidden bg-linho shadow-sm">
-            <img alt="A colecao desta semana" src="assets/images/colecoes/vestidos.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+            <img loading="lazy" decoding="async" alt="A colecao desta semana" src="assets/images/colecoes/vestidos.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
           </div>
           <p class="mt-3 font-display italic text-base text-tinta">A cole&ccedil;&atilde;o desta semana</p>
         </div>
@@ -268,7 +246,7 @@
 
         <div onclick="Store.filterCategory('vestidos')" class="group block w-56 cursor-pointer">
           <div class="relative aspect-[4/5] overflow-hidden bg-linho shadow-sm">
-            <img alt="O vestido certo existe" src="assets/images/colecoes/vestidos.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+            <img loading="lazy" decoding="async" alt="O vestido certo existe" src="assets/images/colecoes/vestidos.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
           </div>
           <p class="mt-3 font-display italic text-base text-tinta">O vestido certo existe</p>
         </div>
@@ -314,7 +292,7 @@
 
         <div onclick="Store.filterCategory('tops')" class="group block w-56 cursor-pointer">
           <div class="relative aspect-[4/5] overflow-hidden bg-linho shadow-sm">
-            <img alt="Basicos que nao sao basicos" src="assets/images/colecoes/tops.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+            <img loading="lazy" decoding="async" alt="Basicos que nao sao basicos" src="assets/images/colecoes/tops.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
           </div>
           <p class="mt-3 font-display italic text-base text-tinta">B&aacute;sicos que n&atilde;o s&atilde;o b&aacute;sicos</p>
         </div>
@@ -361,7 +339,7 @@
 
         <div onclick="Store.filterCategory('casacos')" class="group block w-56 cursor-pointer">
           <div class="relative aspect-[4/5] overflow-hidden bg-linho shadow-sm">
-            <img alt="A camada que faz o look" src="assets/images/colecoes/casacos.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+            <img loading="lazy" decoding="async" alt="A camada que faz o look" src="assets/images/colecoes/casacos.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
           </div>
           <p class="mt-3 font-display italic text-base text-tinta">A camada que faz o look</p>
         </div>
@@ -408,7 +386,7 @@
 
         <div onclick="Store.filterCategory('conjuntos')" class="group block w-56 cursor-pointer">
           <div class="relative aspect-[4/5] overflow-hidden bg-linho shadow-sm">
-            <img alt="Look completo, zero esforco" src="assets/images/colecoes/conjuntos.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+            <img loading="lazy" decoding="async" alt="Look completo, zero esforco" src="assets/images/colecoes/conjuntos.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
           </div>
           <p class="mt-3 font-display italic text-base text-tinta">Look completo, zero esfor&ccedil;o</p>
         </div>
@@ -451,7 +429,7 @@
 
         <div onclick="Store.filterCategory('acessorios')" class="group block w-56 cursor-pointer">
           <div class="relative aspect-[4/5] overflow-hidden bg-linho shadow-sm">
-            <img alt="Os detalhes contam" src="assets/images/colecoes/malas.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+            <img loading="lazy" decoding="async" alt="Os detalhes contam" src="assets/images/colecoes/malas.jpg" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
           </div>
           <p class="mt-3 font-display italic text-base text-tinta">Os detalhes contam</p>
         </div>
@@ -497,7 +475,7 @@
 
         <div onclick="Store.filterCategory('saldos')" class="group block w-56 cursor-pointer">
           <div class="relative aspect-[4/5] overflow-hidden bg-linho shadow-sm">
-            <img alt="Ultimas unidades em saldo" src="assets/images/produtos/vestidos/rona-v-neck-cutout-sleeveless-maxi-dress.webp" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
+            <img loading="lazy" decoding="async" alt="Ultimas unidades em saldo" src="assets/images/produtos/vestidos/rona-v-neck-cutout-sleeveless-maxi-dress.webp" class="h-full w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.03]" />
           </div>
           <p class="mt-3 font-display italic text-base text-tinta">&Uacute;ltimas unidades</p>
         </div>
@@ -555,7 +533,7 @@
       
       <!-- Card Vestidos -->
       <div onclick="Store.filterCategory('vestidos')" class="group relative aspect-fashion overflow-hidden bg-papel cursor-pointer">
-        <img src="assets/images/produtos/vestidos/rona-v-neck-cutout-sleeveless-maxi-dress.webp" alt="Vestidos" class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105" />
+        <img loading="lazy" decoding="async" src="assets/images/produtos/vestidos/rona-v-neck-cutout-sleeveless-maxi-dress.webp" alt="Vestidos" class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-tinta/70 via-transparent to-transparent flex items-end p-5">
           <div>
             <h3 class="font-display text-2xl text-linho">Vestidos</h3>
@@ -566,7 +544,7 @@
 
       <!-- Card Casacos -->
       <div onclick="Store.filterCategory('casacos')" class="group relative aspect-fashion overflow-hidden bg-papel cursor-pointer">
-        <img src="assets/images/produtos/casacos-e-blazers/taylor-lace-panel-tailored-blazer.webp" alt="Casacos e Blazers" class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105" />
+        <img loading="lazy" decoding="async" src="assets/images/produtos/casacos-e-blazers/taylor-lace-panel-tailored-blazer.webp" alt="Casacos e Blazers" class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-tinta/70 via-transparent to-transparent flex items-end p-5">
           <div>
             <h3 class="font-display text-2xl text-linho">Casacos</h3>
@@ -577,7 +555,7 @@
 
       <!-- Card Tops -->
       <div onclick="Store.filterCategory('tops')" class="group relative aspect-fashion overflow-hidden bg-papel cursor-pointer">
-        <img src="assets/images/produtos/tops-e-blusas/audrey-polka-dot-tank-top.webp" alt="Tops e Blusas" class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105" />
+        <img loading="lazy" decoding="async" src="assets/images/produtos/tops-e-blusas/audrey-polka-dot-tank-top.webp" alt="Tops e Blusas" class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-tinta/70 via-transparent to-transparent flex items-end p-5">
           <div>
             <h3 class="font-display text-2xl text-linho">Tops & Blusas</h3>
@@ -588,7 +566,7 @@
 
       <!-- Card Conjuntos -->
       <div onclick="Store.filterCategory('conjuntos')" class="group relative aspect-fashion overflow-hidden bg-papel cursor-pointer">
-        <img src="assets/images/produtos/conjuntos-e-saias/connie-swiss-dot-ruffled-crop-top-skirt-set.webp" alt="Conjuntos e Saias" class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105" />
+        <img loading="lazy" decoding="async" src="assets/images/produtos/conjuntos-e-saias/connie-swiss-dot-ruffled-crop-top-skirt-set.webp" alt="Conjuntos e Saias" class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-tinta/70 via-transparent to-transparent flex items-end p-5">
           <div>
             <h3 class="font-display text-2xl text-linho">Conjuntos & Saias</h3>
@@ -648,7 +626,7 @@
   <section class="mt-24 lg:mt-32 bg-papel py-16 lg:py-24 border-y border-costura">
     <div class="mx-auto grid max-w-[1440px] items-center gap-12 px-6 lg:grid-cols-2 lg:gap-20 lg:px-12">
       <div class="relative aspect-[4/5] w-full overflow-hidden shadow-sm">
-        <img src="assets/images/produtos/vestidos/elena-asymmetrical-lace-silk-satin-midi-dress.webp" alt="Editorial Maelle Lisboa" class="h-full w-full object-cover" />
+        <img loading="lazy" decoding="async" src="assets/images/produtos/vestidos/elena-asymmetrical-lace-silk-satin-midi-dress.webp" alt="Editorial Maelle Lisboa" class="h-full w-full object-cover" />
       </div>
 
       <div class="space-y-6">
@@ -812,8 +790,8 @@
           <div class="pt-3"><h4 class="text-xs font-semibold uppercase tracking-wider text-linho mb-2">Produtos</h4><a href="localizar.html" class="inline-block text-[11px] text-linho/75 border border-linho/40 rounded-sm px-3 py-1 hover:text-white hover:border-white transition-colors">Localizar</a></div>
           <h4 class="text-xs font-semibold uppercase tracking-wider text-linho pt-4">Pagamento seguro</h4>
           <div class="flex flex-wrap gap-2 items-center" aria-label="Bandeiras e meios de pagamento">
-            <img src="assets/images/pagamentos/visa.svg" alt="Visa" class="h-7 max-w-16 bg-white/10 rounded p-1" />
-            <img src="assets/images/pagamentos/mastercard.svg" alt="Mastercard" class="h-7 max-w-16 bg-white/10 rounded p-1" />
+            <img loading="lazy" decoding="async" src="assets/images/pagamentos/visa.svg" alt="Visa" class="h-7 max-w-16 bg-white/10 rounded p-1" />
+            <img loading="lazy" decoding="async" src="assets/images/pagamentos/mastercard.svg" alt="Mastercard" class="h-7 max-w-16 bg-white/10 rounded p-1" />
             <span class="text-xs text-linho/70">SumUp</span>
           </div>
         </div>
@@ -825,10 +803,10 @@
         
         <!-- Ícones de Pagamento -->
         <div class="flex items-center gap-2">
-          <img src="assets/images/pagamentos/mbway.svg" alt="MB WAY" class="h-6 w-auto bg-white/10 px-2 py-1 rounded" />
-          <img src="assets/images/pagamentos/multibanco.svg" alt="Multibanco" class="h-6 w-auto bg-white/10 px-2 py-1 rounded" />
-          <img src="assets/images/pagamentos/visa.svg" alt="Visa" class="h-6 w-auto bg-white/10 px-2 py-1 rounded" />
-          <img src="assets/images/pagamentos/mastercard.svg" alt="Mastercard" class="h-6 w-auto bg-white/10 px-2 py-1 rounded" />
+          <img loading="lazy" decoding="async" src="assets/images/pagamentos/mbway.svg" alt="MB WAY" class="h-6 w-auto bg-white/10 px-2 py-1 rounded" />
+          <img loading="lazy" decoding="async" src="assets/images/pagamentos/multibanco.svg" alt="Multibanco" class="h-6 w-auto bg-white/10 px-2 py-1 rounded" />
+          <img loading="lazy" decoding="async" src="assets/images/pagamentos/visa.svg" alt="Visa" class="h-6 w-auto bg-white/10 px-2 py-1 rounded" />
+          <img loading="lazy" decoding="async" src="assets/images/pagamentos/mastercard.svg" alt="Mastercard" class="h-6 w-auto bg-white/10 px-2 py-1 rounded" />
           <span class="text-xs">Pagamento seguro SumUp</span>
         </div>
       </div>
@@ -1051,31 +1029,31 @@
           </h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <label class="block font-medium text-grafite mb-1">Nome Completo *</label>
+              <label for="cust-name" class="block font-medium text-grafite mb-1">Nome Completo *</label>
               <input type="text" id="cust-name" required  class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
             </div>
             <div>
-              <label class="block font-medium text-grafite mb-1">E-mail *</label>
+              <label for="cust-email" class="block font-medium text-grafite mb-1">E-mail *</label>
               <input type="email" id="cust-email" required  class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
             </div>
             <div>
-              <label class="block font-medium text-grafite mb-1">Telemóvel (PT +351) *</label>
+              <label for="cust-phone" class="block font-medium text-grafite mb-1">Telemóvel (PT +351) *</label>
               <input type="tel" id="cust-phone" required  class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
             </div>
             <div>
-              <label class="block font-medium text-grafite mb-1">NIF (Opcional p/ Fatura)</label>
+              <label for="cust-nif" class="block font-medium text-grafite mb-1">NIF (Opcional p/ Fatura)</label>
               <input type="text" id="cust-nif" placeholder="Ex: 519505476" class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block font-medium text-grafite mb-1">Morada de Entrega *</label>
+              <label for="cust-address" class="block font-medium text-grafite mb-1">Morada de Entrega *</label>
               <input type="text" id="cust-address" required  class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
             </div>
             <div>
-              <label class="block font-medium text-grafite mb-1">Código Postal (XXXX-XXX) *</label>
+              <label for="cust-postal" class="block font-medium text-grafite mb-1">Código Postal (XXXX-XXX) *</label>
               <input type="text" id="cust-postal" required pattern="[0-9]{4}-[0-9]{3}"  class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
             </div>
             <div>
-              <label class="block font-medium text-grafite mb-1">Localidade / Concelho *</label>
+              <label for="cust-city" class="block font-medium text-grafite mb-1">Localidade / Concelho *</label>
               <input type="text" id="cust-city" required  class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
             </div>
           </div>
@@ -1117,9 +1095,8 @@
 
   <!-- Scripts da Aplicação -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="assets/js/supabase-config.js"></script>
-  <script src="assets/js/supabase-bridge.js?v=variacoes-2"></script>
-  <script src="assets/js/black-friday.js?v=bf1"></script><script src="assets/js/categories.js?v=20261125-calcas-saias"></script><script src="assets/js/store.js?v=utmify-1"></script>
+    <script src="assets/js/supabase-bridge.js?v=perf1"></script>
+  <script src="assets/js/categories.js?v=20261125-calcas-saias"></script><script src="assets/js/store.js?v=perf1"></script>
   <script src="assets/js/checkout.js"></script>
 
   <div id="maelle-size-guide" class="maelle-size-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Guia de tamanhos" onclick="if(event.target===this)Store.closeSizeGuide()">
@@ -1132,6 +1109,5 @@
       <p>Entre dois tamanhos? Nas peças de corte descontraído recomendamos o mais pequeno; nas malhas e peças justas, o maior.</p>
     </div>
   </div>
-<script src="assets/js/live-search.js?v=1"></script><script>window.pixelId="6b0974075ed7f81dd7721aad";var a=document.createElement("script");a.setAttribute("async","");a.setAttribute("defer","");a.setAttribute("src","https://cdn.utmify.com.br/scripts/pixel/pixel.js");document.head.appendChild(a);</script>
-</body>
+<script src="assets/js/live-search.js?v=1"></script></body>
 </html>

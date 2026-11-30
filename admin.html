@@ -7,30 +7,7 @@
   <link rel="icon" href="assets/images/branding/favicon.svg" type="image/svg+xml" />
 
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            tinta: '#141414',
-            linho: '#FAFAF9',
-            papel: '#F4F4F2',
-            costura: '#E6E6E3',
-            grafite: '#6E6E6B',
-            oliva: '#4A5A3A',
-            ouro: '#C9A050',
-            sucesso: '#3D6B4F',
-            erro: '#A63D2F'
-          },
-          fontFamily: {
-            display: ['Cormorant Garamond', 'Georgia', 'serif'],
-            body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="assets/css/tailwind-store.css?v=perf1">
 
   <link rel="stylesheet" href="assets/css/style.css" />
 <link rel="stylesheet" href="css/maelle-orders.css">
@@ -40,7 +17,7 @@
 
 .collection-grid{display:flex;flex-direction:column;gap:0;border:1px solid #d6dbd2;border-radius:10px;overflow:hidden;background:white}.collection-card,.collection-card.selected{display:grid;grid-template-columns:48px minmax(0,1fr) 34px;align-items:center;gap:14px;padding:8px 14px;border:0;border-bottom:1px solid #e1e5df;border-radius:0;min-height:76px}.collection-card:last-child{border-bottom:0}.collection-card.selected{background:#edf4e9;box-shadow:inset 3px 0 #47734d}.collection-photo{width:44px;height:58px;aspect-ratio:auto;border-radius:4px;font-size:9px;text-align:center}.collection-body{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:3px 12px;padding:0;align-items:center}.collection-name{grid-column:1;font-size:13px;overflow-wrap:anywhere}.collection-meta{grid-column:1;grid-row:2}.collection-body>strong:last-child{grid-column:2;grid-row:1/span 2;font-size:13px;white-space:nowrap}.collection-toggle,.selected .collection-toggle{appearance:auto;width:19px;height:19px;accent-color:#47734d;margin:0;justify-self:center;cursor:pointer}.collection-summary{position:sticky;top:0;z-index:5}.collection-grid>p{padding:16px}@media(max-width:600px){.collection-card,.collection-card.selected{grid-template-columns:44px minmax(0,1fr) 25px;gap:8px;padding:8px}.collection-body{display:flex;align-items:flex-start;gap:3px}.collection-toolbar select{width:100%}}
 </style>
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin></head>
 <body class="bg-linho text-tinta min-h-screen">
 
   <!-- ==========================================
@@ -232,37 +209,37 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-medium text-grafite mb-1">Referência (SKU) *</label>
+            <label for="prod-form-id" class="block font-medium text-grafite mb-1">Referência (SKU) *</label>
             <input type="text" id="prod-form-id" class="w-full bg-papel border border-costura p-2.5 font-mono focus:border-tinta outline-none" />
           </div>
 
           <div>
-            <label class="block font-medium text-grafite mb-1">Categoria *</label>
+            <label for="prod-form-category" class="block font-medium text-grafite mb-1">Categoria *</label>
             <select id="prod-form-category" onchange="Admin.categoryChanged()" class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none"><option value="vestidos">Vestidos</option><option value="calcas">Calças</option><option value="saias">Saias</option><optgroup label="Casacos"><option value="casacos">Casacos — Geral</option><option value="casacos-blazer">Blazers</option><option value="casacos-jaqueta">Jaquetas e blusões</option><option value="casacos-sobretudo">Sobretudos e compridos</option><option value="casacos-kimono">Clássicos</option><option value="casacos-gabardina">Gabardina</option><option value="casacos-trench">Trench</option><option value="casacos-colete">Colete</option><option value="casacos-scarlett">Scarlett</option></optgroup><optgroup label="Conjuntos"><option value="conjuntos">Conjuntos — Geral</option><option value="conjuntos-saia">Com saia</option><option value="conjuntos-calcoes">Com calções</option><option value="conjuntos-calcas">Com calças</option><option value="conjuntos-coordenado">Coordenados</option></optgroup><optgroup label="Acessórios"><option value="acessorios">Acessórios — Geral</option><option value="acessorios-mala">Malas de mão</option><option value="acessorios-carteira">Carteiras</option><option value="acessorios-sapatos">Sapatos</option><option value="acessorios-oculos">Óculos de sol</option><option value="acessorios-chapeu">Chapéus</option></optgroup><optgroup label="Tops &amp; Blusas"><option value="tops">Tops &amp; Blusas — Geral</option><option value="tops-camisola">Camisola</option></optgroup></select>
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block font-medium text-grafite mb-1">Título da Peça *</label>
+            <label for="prod-form-title" class="block font-medium text-grafite mb-1">Título da Peça *</label>
             <input type="text" id="prod-form-title" required class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
           </div>
 
           <div>
-            <label class="block font-medium text-grafite mb-1">Preço de Venda em Euros (€) *</label>
+            <label for="prod-form-price" class="block font-medium text-grafite mb-1">Preço de Venda em Euros (€) *</label>
             <input type="number" step="0.01" id="prod-form-price" required class="w-full bg-papel border border-costura p-2.5 font-semibold focus:border-tinta outline-none" />
           </div>
 
           <div>
-            <label class="block font-medium text-grafite mb-1">Preço Anterior (€) (Opcional p/ Saldos)</label>
+            <label for="prod-form-old-price" class="block font-medium text-grafite mb-1">Preço Anterior (€) (Opcional p/ Saldos)</label>
             <input type="number" step="0.01" id="prod-form-old-price" class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
           </div>
 
           <div>
-            <label class="block font-medium text-grafite mb-1">Unidades em Stock *</label>
+            <label for="prod-form-stock" class="block font-medium text-grafite mb-1">Unidades em Stock *</label>
             <input type="number" id="prod-form-stock" required class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
           </div>
 
           <div>
-            <label class="block font-medium text-grafite mb-1">Etiqueta de Destaque</label>
+            <label for="prod-form-tag" class="block font-medium text-grafite mb-1">Etiqueta de Destaque</label>
             <input type="text" id="prod-form-tag" placeholder="Ex: Best-seller, Novo, Edição Limitada" class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none" />
           </div>
 
@@ -295,16 +272,16 @@
             <div id="prod-form-sizes" class="flex flex-wrap gap-2"></div>
           </div>
           <div class="sm:col-span-2">
-            <label class="block font-medium text-grafite mb-1">Fotografias do produto</label>
+            <label for="prod-form-files" class="block font-medium text-grafite mb-1">Fotografias do produto</label>
             <input type="file" id="prod-form-files" accept="image/png,image/jpeg,image/webp" multiple onchange="Admin.handleProductImages(this.files)" class="w-full bg-papel border border-costura p-2.5 text-xs" />
             <p class="text-[10px] text-grafite mt-1">Escolha imagens do PC. Clique numa miniatura para a definir como principal; use Remover para a excluir. Com o Supabase configurado, as imagens são guardadas online. Sem configuração, ficam apenas neste navegador.</p>
             <div id="prod-image-previews" class="flex flex-wrap gap-3 mt-3"></div>
-            <label class="block font-medium text-grafite mt-3 mb-1">Ou caminho da imagem existente</label>
+            <label for="prod-form-image" class="block font-medium text-grafite mt-3 mb-1">Ou caminho da imagem existente</label>
             <input type="text" id="prod-form-image" class="w-full bg-papel border border-costura p-2.5 font-mono text-xs focus:border-tinta outline-none" />
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block font-medium text-grafite mb-1">Descrição & Composição da Peça</label>
+            <label for="prod-form-desc" class="block font-medium text-grafite mb-1">Descrição & Composição da Peça</label>
             <textarea id="prod-form-desc" rows="3" class="w-full bg-papel border border-costura p-2.5 focus:border-tinta outline-none"></textarea>
           </div>
         </div>
@@ -338,7 +315,7 @@ window.__maelleRecoveryLink = /(?:[?#&])type=recovery(?:[&#]|$)/.test(window.loc
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/supabase-config.js"></script>
-<script src="js/supabase-bridge.js?v=variacoes-2"></script>
+<script src="js/supabase-bridge.js?v=perf1"></script>
 <script src="js/admin.js?v=paleta-3"></script>
 <script src="js/maelle-extras.js"></script>
 <script src="js/maelle-orders.js"></script><script src="assets/js/black-friday-nova-admin.js?v=bf3"></script>
