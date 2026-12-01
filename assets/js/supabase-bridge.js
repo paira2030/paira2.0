@@ -55,10 +55,27 @@ const MaelleDB = {
     if (!dataUrl.startsWith('data:image/')) return dataUrl;
     const response = await fetch(dataUrl); const blob = await response.blob();
     if (blob.size > 8*1024*1024) throw new Error('Imagem excede 8 MB');
-    const path = crypto.randomUUID()+'.jpg';
-    const {error} = await this.client.storage.from('produtos-maelle').upload(path,blob,{contentType:'image/jpeg',upsert:false});
+    const mime = blob.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
+    const ext = mime === 'image/webp' ? 'webp' : 'jpg';
+    const base = crypto.randomUUID();
+    const bucket = this.client.storage.from('produtos-maelle');
+    const bitmap = await createImageBitmap(blob);
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 650 / Math.max(bitmap.width, bitmap.height));
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const thumb = await new Promise(resolve => canvas.toBlob(resolve, mime, 0.83));
+    const options = {contentType:mime,upsert:false,cacheControl:'31536000'};
+    if (!thumb || thumb.type !== mime) throw new Error('Não foi possível criar a miniatura.');
+    const path = base+'-full.'+ext;
+    const thumbPath = base+'-thumb.'+ext;
+    const {error} = await bucket.upload(path,blob,options);
     if (error) throw error;
-    return this.client.storage.from('produtos-maelle').getPublicUrl(path).data.publicUrl;
+    const result = await bucket.upload(thumbPath,thumb,options);
+    if (result.error) { await bucket.remove([path]); throw result.error; }
+    return bucket.getPublicUrl(path).data.publicUrl;
   },
   async save(p) {
     if (!(await this.isAdmin())) throw new Error('Sem permissão de administrador.');

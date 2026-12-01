@@ -239,7 +239,7 @@ const Store = {
       button.setAttribute('aria-label','Ver '+p.title);
       button.onclick=()=>this.openPDP(p.id);
       const picture=document.createElement('div');picture.className='relative aspect-[3/4] overflow-hidden bg-papel';
-      const img=document.createElement('img');img.src=p.localImage||p.images?.[0]||'';img.alt=p.title;img.loading='lazy';img.className='w-full h-full object-cover transition-transform duration-500 group-hover:scale-105';
+      const img=document.createElement('img');const full=p.localImage||p.images?.[0]||'';img.onerror=()=>{img.onerror=null;img.src=full;};img.src=window.MaelleImages?.thumb(full)||full;img.decoding='async';img.alt=p.title;img.loading='lazy';img.className='w-full h-full object-cover transition-transform duration-500 group-hover:scale-105';
       const tag=document.createElement('span');tag.className='absolute left-3 top-3 bg-white px-2 py-1 text-[10px] uppercase tracking-wide';tag.textContent='Favorito de Inverno';
       picture.append(img,tag);
       const title=document.createElement('h3');title.className='mt-3 text-sm text-tinta';title.textContent=p.title;
@@ -326,7 +326,7 @@ const Store = {
         <article class="product-card group relative bg-linho flex flex-col" data-product-id="${p.id}">
           <div class="relative aspect-fashion overflow-hidden bg-papel cursor-pointer" onclick="Store.openPDP('${p.id}')">
             <img 
-              src="${p.localImage}" 
+              src="${window.MaelleImages?.thumb(p.localImage)||p.localImage}" data-full="${p.localImage}" onerror="this.onerror=null;this.src=this.dataset.full" 
               alt="${p.title}" 
               loading="lazy" decoding="async"
               class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-105"
@@ -558,6 +558,7 @@ const Store = {
       button.setAttribute('aria-label', `Ampliar fotografia ${index + 1} de ${images.length}`);
       const img = document.createElement('img');
       img.src = src;
+      img.decoding = 'async';
       img.alt = `${product.title} — fotografia ${index + 1}`;
       img.loading = index < 2 ? 'eager' : 'lazy';
       button.appendChild(img);

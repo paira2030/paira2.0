@@ -38,7 +38,7 @@
       status.textContent = matches.length ? `${matches.length} ${matches.length === 1 ? 'artigo encontrado' : 'artigos encontrados'}` : 'Nenhum artigo encontrado. Experimente outro nome ou referência.';
       for (const p of matches) {
         const button = document.createElement('button'); button.type='button'; button.className='maelle-search-item';
-        const img = document.createElement('img'); img.alt=''; img.loading='lazy'; const src=p.localImage||p.images?.[0]; if(src) img.src=src;
+        const img = document.createElement('img'); img.alt=''; img.loading='lazy'; const src=p.localImage||p.images?.[0]; if(src) { img.decoding="async"; img.onerror=()=>{img.onerror=null;img.src=src;}; img.src=window.MaelleImages?.thumb(src)||src; }
         const info=document.createElement('span'); const name=document.createElement('strong'); name.textContent=p.title;
         const price=document.createElement('span'); price.textContent=Store.formatPrice(p.price); info.append(name,price); button.append(img,info);
         button.addEventListener('click',()=>openProduct(p)); list.append(button);
